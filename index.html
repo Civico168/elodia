@@ -83,33 +83,29 @@ button:focus-visible{outline:3px solid var(--c,#1d4f91);outline-offset:2px}
 {
 const N={
 start:{start:true,title:'Cosa sta succedendo?',opts:[
- {l:'Chiamata o WhatsApp per informazioni',s:'Qualcuno chiede prezzi o disponibilità',to:'A1',oc:'var(--A)'},
- {l:'Email di nuova prenotazione',s:'Il suono dedicato del B&B, anche last minute',to:'B1',oc:'var(--B)'},
- {l:'Ospite già prenotato',s:'Chiama oppure sta arrivando',to:'C1',oc:'var(--C)'}]},
-A1:{g:'A',title:'Richiesta di informazioni',steps:['E|Spiega la casa, i servizi e i prezzi (camere e orari in «Ricorda sempre», in fondo).'],q:'Vuole prenotare?',opts:[
+ {l:'Qualcuno vuole prenotare',s:'Chiamata o WhatsApp',to:'A1',oc:'var(--A)'},
+ {l:'Email di prenotazione per oggi',s:'Il suono dedicato: prenotazione last minute dal sito o da un portale',to:'B1',oc:'var(--B)'}]},
+A1:{g:'A',title:'Qualcuno vuole prenotare',steps:['E|Spiega la casa, i servizi e i prezzi (camere e orari in «Ricorda sempre», in fondo).'],q:'Vuole prenotare?',opts:[
  {l:'Sì, prenota',to:'A2'},{l:'No, oppure ci pensa',to:'A_no'}]},
-A_no:{g:'A',title:'Non prenota adesso',steps:['E|Manda su WhatsApp il link civico168.com e saluta.','C|Se poi prenota, arriva l’email: segui la situazione B.'],end:true},
+A_no:{g:'A',title:'Non prenota adesso',steps:['E|Manda su WhatsApp il link civico168.com e saluta.'],end:true},
 A2:{g:'A',title:'Vuole prenotare',q:'Chi inserisce la prenotazione?',opts:[
  {l:'Elodia, al telefono',s:'La inserisco io adesso',to:'A_tu'},
  {l:'Il cliente, dal link',s:'Gli mando civico168.com',to:'A_link'}]},
 A_tu:{g:'A',title:'La inserisce Elodia',steps:[{t:'E|La inserisce SUBITO su Inreception, ancora al telefono: si blocca il calendario.',must:1},'E|Nome, telefono, date, ospiti e prezzo concordato.','E|Concorda l’orario di check-in.'],note:'Non c’è la carta: si paga in contanti, quindi il check-in è in presenza.',next:{l:'Avanti: check-in in presenza',to:'P_cash'}},
-A_link:{g:'A',title:'Prenota il cliente dal link',steps:['E|Manda su WhatsApp il link civico168.com.','C|Prenota da solo.','E|Verifica su Inreception che sia arrivata. Non arriva? Lo richiama.'],next:{l:'Prenotazione arrivata: avanti',to:'C2'}},
-B1:{g:'B',title:'Email di nuova prenotazione',steps:['C|Ha prenotato dal sito o da un portale.','E|Apre Inreception e trova la prenotazione: date, ospiti, nome.'],q:'Il cliente ha già chiamato per accordarsi?',opts:[
- {l:'Sì, ci siamo già sentiti',to:'C1'},{l:'No, non l’ho sentito',to:'B2'}]},
-B2:{g:'B',title:'Contatta il cliente',steps:['E|Cerca il numero su Inreception. Arriva da Booking e non c’è? Lo cerca su Booking.','E|Lo chiama: conferma e chiede a che ora arriva.'],next:{l:'Fatto: avanti',to:'C1'}},
-C1:{g:'C',title:'Ospite già prenotato',steps:['E|Apre la prenotazione su Inreception.'],q:'Chi l’ha inserita?',opts:[
- {l:'Elodia, al telefono',s:'Non c’è la carta: contanti',to:'P_cash'},
- {l:'Il sito o un portale',s:'civico168.com, Booking, Airbnb…: c’è la carta',to:'C2'}]},
+A_link:{g:'A',title:'Prenota il cliente dal link',steps:['E|Manda su WhatsApp il link civico168.com.','C|Prenota da solo.','E|Verifica su Inreception che sia arrivata. Non arriva? Lo richiama.','E|Concorda l’orario di arrivo.'],next:{l:'Prenotazione arrivata: avanti',to:'C2'}},
+B1:{g:'B',title:'Email di prenotazione per oggi',steps:['C|Ha prenotato all’ultimo dal sito o da un portale: c’è la carta.','E|Apre Inreception e trova la prenotazione: date, ospiti, nome.'],q:'Il cliente ti ha già chiamato?',opts:[
+ {l:'Sì, ci siamo già sentiti',to:'C2'},{l:'No, non l’ho sentito',to:'B2'}]},
+B2:{g:'B',title:'Contatta il cliente',steps:['E|Cerca il numero su Inreception. Arriva da Booking e non c’è? Lo cerca su Booking.','E|Lo chiama: conferma e chiede a che ora arriva.'],next:{l:'Fatto: avanti',to:'C2'}},
 C2:{g:'C',title:'Check-in',q:'Elodia va di persona al check-in?',opts:[
  {l:'Sì, vado io',to:'C3'},{l:'No, a distanza',s:'Documenti online e codice della serratura',to:'REM'}]},
 C3:{g:'C',title:'Check-in in presenza',q:'Come paga?',opts:[
  {l:'In contanti',s:'Incassa Elodia',to:'P_cash'},{l:'Con la carta',s:'Addebita Vittorio',to:'P_card'}]},
-P_cash:{g:'P',title:'Check-in in presenza · contanti',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Incassa i contanti, senza ricevuta.','E|Consegna le chiavi e spiega la casa.','E|Manda subito foto o dati su WhatsApp.','V|Registra gli ospiti (e fa la ricevuta, se il cliente la chiede).'],end:true},
-P_card:{g:'P',title:'Check-in in presenza · carta',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Non incassa nulla.','E|Consegna le chiavi e spiega la casa.',{t:'E|Manda foto o dati e ricorda a Vittorio di addebitare la carta.',must:1},'V|Addebita la carta e registra gli ospiti.'],end:true},
+P_cash:{g:'P',title:'Check-in in presenza · contanti',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Chiede la residenza di tutti gli ospiti (comune, o Stato se stranieri).','E|Incassa i contanti, senza ricevuta.','E|Consegna le chiavi e spiega la casa.','E|Manda subito foto o dati su WhatsApp.','V|Registra gli ospiti (e fa la ricevuta, se il cliente la chiede).'],end:true},
+P_card:{g:'P',title:'Check-in in presenza · carta',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Chiede la residenza di tutti gli ospiti (comune, o Stato se stranieri).','E|Non incassa nulla.','E|Consegna le chiavi e spiega la casa.',{t:'E|Manda foto o dati e ricorda a Vittorio di addebitare la carta.',must:1},'V|Addebita la carta e registra gli ospiti.'],end:true},
 REM:{g:'R',title:'Check-in a distanza',check:1,stop:'Niente documenti = niente codice',steps:['E|Manda il link del check-in online di Inreception (non quello di beb.it).','C|Carica i documenti di TUTTI gli ospiti.','E|Verifica su Inreception che ci siano tutti.',{t:'E|Solo dopo: manda il messaggio WhatsApp con le istruzioni d’ingresso e il codice attuale.',must:1},'E|Avvisa Vittorio.','V|Addebita la carta e registra gli ospiti.'],end:true}
 };
 const W={E:['ELODIA','e'],C:['CLIENTE','c'],V:['VITTORIO','v']};
-const G={A:['A','Informazioni','var(--A)'],B:['B','Nuova prenotazione','var(--B)'],C:['C','Già prenotato','var(--C)'],P:['1','In presenza','var(--P)'],R:['2','A distanza','var(--R)']};
+const G={A:['A','Informazioni','var(--A)'],B:['B','Nuova prenotazione','var(--B)'],C:['→','Check-in','var(--C)'],P:['1','In presenza','var(--P)'],R:['2','A distanza','var(--R)']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let hist=['start'];
 const v=document.getElementById('view'),bk=document.getElementById('back');
