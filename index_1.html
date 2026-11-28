@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida Elodia Civico168</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: calma, pratica, una cosa alla volta
+   IDEA: il foglio plastificato appeso in casa, diventato una guida passo passo
+   PICTURE: la domanda grande e i pulsanti di risposta, a tutta larghezza
+   COLOUR and TYPE: blu A, verde B, arancio C, ardesia e verde acqua per i check-in; Figtree
+   LAYOUT: una colonna, max 560px, pulsanti grandi, Indietro e Ricomincia sempre visibili */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#14161a);--card:light-dark(#ffffff,#1f2228);--ink:light-dark(#1b1e24,#eceef2);--mut:light-dark(#5b616b,#a6acb6);--line:light-dark(#e2e0da,#30343c);
+--A:light-dark(#1d4f91,#7fb0f0);--B:light-dark(#1f6b43,#6fcf9b);--C:light-dark(#a8480a,#f2a15e);--P:light-dark(#1e293b,#c3cede);--R:light-dark(#0f766e,#5fd4c6);--warn:light-dark(#991b1b,#ff9b9b);--warnbg:light-dark(#fde8e8,#3a1f1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.brand{font-weight:800;font-size:15px;color:var(--mut)}
+.nav{display:flex;gap:8px}
+.nav button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4}
+.crumb{font-size:14px;color:var(--mut);margin:0 0 6px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#fff;background:var(--c);padding:4px 12px 4px 4px;border-radius:20px;margin-bottom:10px}
+.pill b{display:inline-flex;width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.25);align-items:center;justify-content:center}
+:root .pill{color:light-dark(#fff,#14161a)}
+h1{font-size:28px;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.steps li.must{border:2px solid var(--warn)}
+.steps .k{flex:none;width:26px;height:26px;border-radius:13px;background:var(--c);color:light-dark(#fff,#14161a);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.check li{cursor:pointer}
+.check li.done{opacity:.5}
+.check li.done .k{background:var(--mut)}
+.q{font-size:22px;font-weight:800;line-height:1.2;margin:6px 0 12px;color:var(--c)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:14px 16px;min-height:60px;cursor:pointer}
+.opt strong{display:block;font-size:19px}
+.opt span{display:block;font-size:15px;color:var(--mut)}
+.opt:active{transform:scale(.99)}
+.start .opt{border-color:var(--oc);border-width:2px 2px 2px 10px}
+.next{display:block;width:100%;font:800 18px Figtree,sans-serif;min-height:56px;border:0;border-radius:14px;background:var(--c);color:light-dark(#fff,#14161a);cursor:pointer}
+.stop{background:var(--warnbg);color:var(--warn);font-weight:800;text-align:center;border-radius:12px;padding:12px;margin:0 0 16px}
+.tip{font-size:15px;color:var(--mut);margin:-6px 0 16px}
+.ch{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.03em;padding:1px 7px;border-radius:5px;margin-right:6px;border:1px solid light-dark(#334155,#9aa4b4);vertical-align:1px}
+.ch.e{background:light-dark(#334155,#cbd5e1);color:light-dark(#fff,#14161a)}.ch.c{background:transparent;color:var(--ink)}.ch.v{background:#fcd34d;color:#1f2328;border-color:#b45309}
+.legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut);margin:0 0 14px}
+details{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+summary{font-weight:800;min-height:48px;display:flex;align-items:center;cursor:pointer}
+details ul{margin:0 0 14px;padding-left:18px;font-size:16px}
+details li{margin:6px 0}
+.call{margin-top:12px;font-size:15px;color:var(--mut);text-align:center}
+button:focus-visible{outline:3px solid var(--c,#1d4f91);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">Civico168 · Guida per Elodia</div>
+<div class="nav"><button id="back" type="button">Indietro</button><button id="home" type="button">Ricomincia</button></div>
+</header>
+<div class="legend"><span class="ch e">ELODIA</span><span class="ch c">CLIENTE</span><span class="ch v">VITTORIO</span>= chi lo fa</div>
+<main id="view"></main>
+<details>
+<summary>Ricorda sempre</summary>
+<ul>
+<li><b>Camere:</b> 1 ospite → singola · 2 → matrimoniale · 3 → tutte e due. Due persone in camere separate pagano per 3.</li>
+<li><b>Massimo 3 ospiti</b> · niente animali · niente parcheggio privato.</li>
+<li><b>Orari:</b> check-in 16–20 (più tardi solo se concordato) · check-out entro le 10.</li>
+<li><b>Cucina</b> solo per soggiorni di almeno 3 notti.</li>
+<li><b>Tassa di soggiorno:</b> se ne occupa Vittorio, Elodia non la incassa.</li>
+<li><b>Codice serratura:</b> cambia ogni 15 giorni. Si usa sempre quello attuale e non si scrive su fogli.</li>
+<li><b>Messaggi per gli ospiti:</b> quelli già pronti sul cellulare di Elodia.</li>
+<li><b>Elodia può decidere tutto</b>, anche i prezzi. Se non sa come muoversi, chiama Vittorio.</li>
+</ul>
+</details>
+<p class="call">Dubbi? Chiama Vittorio · B&amp;B WhatsApp 328 197 3877</p>
+</div>
+<script>
+{
+const N={
+start:{start:true,title:'Cosa sta succedendo?',opts:[
+ {l:'Chiamata o WhatsApp per informazioni',s:'Qualcuno chiede prezzi o disponibilità',to:'A1',oc:'var(--A)'},
+ {l:'Email di nuova prenotazione',s:'Il suono dedicato del B&B, anche last minute',to:'B1',oc:'var(--B)'},
+ {l:'Ospite già prenotato',s:'Chiama oppure sta arrivando',to:'C1',oc:'var(--C)'}]},
+A1:{g:'A',title:'Richiesta di informazioni',steps:['E|Spiega la casa, i servizi e i prezzi (camere e orari in «Ricorda sempre», in fondo).'],q:'Vuole prenotare?',opts:[
+ {l:'Sì, prenota',to:'A2'},{l:'No, oppure ci pensa',to:'A_no'}]},
+A_no:{g:'A',title:'Non prenota adesso',steps:['E|Manda su WhatsApp il link civico168.com e saluta.','C|Se poi prenota, arriva l’email: segui la situazione B.'],end:true},
+A2:{g:'A',title:'Vuole prenotare',q:'Chi inserisce la prenotazione?',opts:[
+ {l:'Elodia, al telefono',s:'La inserisco io adesso',to:'A_tu'},
+ {l:'Il cliente, dal link',s:'Gli mando civico168.com',to:'A_link'}]},
+A_tu:{g:'A',title:'La inserisce Elodia',steps:[{t:'E|La inserisce SUBITO su Inreception, ancora al telefono: si blocca il calendario.',must:1},'E|Nome, telefono, date, ospiti e prezzo concordato.','E|Concorda l’orario di check-in.'],note:'Non c’è la carta: si paga in contanti, quindi il check-in è in presenza.',next:{l:'Avanti: check-in in presenza',to:'P_cash'}},
+A_link:{g:'A',title:'Prenota il cliente dal link',steps:['E|Manda su WhatsApp il link civico168.com.','C|Prenota da solo.','E|Verifica su Inreception che sia arrivata. Non arriva? Lo richiama.'],next:{l:'Prenotazione arrivata: avanti',to:'C2'}},
+B1:{g:'B',title:'Email di nuova prenotazione',steps:['C|Ha prenotato dal sito o da un portale.','E|Apre Inreception e trova la prenotazione: date, ospiti, nome.'],q:'Il cliente ha già chiamato per accordarsi?',opts:[
+ {l:'Sì, ci siamo già sentiti',to:'C1'},{l:'No, non l’ho sentito',to:'B2'}]},
+B2:{g:'B',title:'Contatta il cliente',steps:['E|Cerca il numero su Inreception. Arriva da Booking e non c’è? Lo cerca su Booking.','E|Lo chiama: conferma e chiede a che ora arriva.'],next:{l:'Fatto: avanti',to:'C1'}},
+C1:{g:'C',title:'Ospite già prenotato',steps:['E|Apre la prenotazione su Inreception.'],q:'Chi l’ha inserita?',opts:[
+ {l:'Elodia, al telefono',s:'Non c’è la carta: contanti',to:'P_cash'},
+ {l:'Il sito o un portale',s:'civico168.com, Booking, Airbnb…: c’è la carta',to:'C2'}]},
+C2:{g:'C',title:'Check-in',q:'Elodia va di persona al check-in?',opts:[
+ {l:'Sì, vado io',to:'C3'},{l:'No, a distanza',s:'Documenti online e codice della serratura',to:'REM'}]},
+C3:{g:'C',title:'Check-in in presenza',q:'Come paga?',opts:[
+ {l:'In contanti',s:'Incassa Elodia',to:'P_cash'},{l:'Con la carta',s:'Addebita Vittorio',to:'P_card'}]},
+P_cash:{g:'P',title:'Check-in in presenza · contanti',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Incassa i contanti, senza ricevuta.','E|Consegna le chiavi e spiega la casa.','E|Manda subito foto o dati su WhatsApp.','V|Registra gli ospiti (e fa la ricevuta, se il cliente la chiede).'],end:true},
+P_card:{g:'P',title:'Check-in in presenza · carta',check:1,steps:['E|Arriva prima dell’ospite, all’orario concordato.',{t:'E|Fotografa i documenti di TUTTI gli occupanti.',must:1},'E|Il cliente non vuole la foto? Verifica che i documenti corrispondano e annota nome, cognome, data e luogo di nascita, tipo e numero.','E|Non incassa nulla.','E|Consegna le chiavi e spiega la casa.',{t:'E|Manda foto o dati e ricorda a Vittorio di addebitare la carta.',must:1},'V|Addebita la carta e registra gli ospiti.'],end:true},
+REM:{g:'R',title:'Check-in a distanza',check:1,stop:'Niente documenti = niente codice',steps:['E|Manda il link del check-in online di Inreception (non quello di beb.it).','C|Carica i documenti di TUTTI gli ospiti.','E|Verifica su Inreception che ci siano tutti.',{t:'E|Solo dopo: manda il messaggio WhatsApp con le istruzioni d’ingresso e il codice attuale.',must:1},'E|Avvisa Vittorio.','V|Addebita la carta e registra gli ospiti.'],end:true}
+};
+const W={E:['ELODIA','e'],C:['CLIENTE','c'],V:['VITTORIO','v']};
+const G={A:['A','Informazioni','var(--A)'],B:['B','Nuova prenotazione','var(--B)'],C:['C','Già prenotato','var(--C)'],P:['1','In presenza','var(--P)'],R:['2','A distanza','var(--R)']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let hist=['start'];
+const v=document.getElementById('view'),bk=document.getElementById('back');
+function render(){
+ const id=hist[hist.length-1],n=N[id],g=G[n.g];
+ v.style.setProperty('--c',g?g[2]:'var(--ink)');
+ let h='';
+ if(g)h+=`<div class="pill"><b>${g[0]}</b>${esc(g[1])}</div>`;
+ h+=`<h1>${esc(n.title)}</h1>`;
+ if(n.stop)h+=`<div class="stop">${esc(n.stop)}</div>`;
+ if(n.steps){h+=`<ol class="steps${n.check?' check':''}">`+n.steps.map((s,i)=>{const o=typeof s==='string'?{t:s}:s;const m=/^([ECV])\|/.exec(o.t),w=m?W[m[1]]:null,t=m?o.t.slice(2):o.t;return `<li class="${o.must?'must':''}"><span class="k">${i+1}</span><span>${w?`<span class="ch ${w[1]}">${w[0]}</span>`:''}${esc(t)}</span></li>`}).join('')+'</ol>';
+  if(n.check)h+=`<p class="tip">Tocca un passaggio quando è fatto.</p>`;}
+ if(n.note)h+=`<p class="tip">${esc(n.note)}</p>`;
+ if(n.q)h+=`<div class="q">${esc(n.q)}</div>`;
+ if(n.opts)h+=`<div class="opts${n.start?' start':''}">`+n.opts.map((o,i)=>`<button type="button" class="opt" data-to="${o.to}" style="${o.oc?'--oc:'+o.oc:''}"><strong>${esc(o.l)}</strong>${o.s?`<span>${esc(o.s)}</span>`:''}</button>`).join('')+'</div>';
+ if(n.next)h+=`<button type="button" class="next" data-to="${n.next.to}">${esc(n.next.l)}</button>`;
+ if(n.end)h+=`<button type="button" class="next" data-home="1" style="margin-top:6px">Finito: torna all’inizio</button>`;
+ v.innerHTML=h;v.style.animation='none';v.offsetHeight;v.style.animation='';
+ bk.disabled=hist.length<2;window.scrollTo(0,0);
+}
+v.addEventListener('click',e=>{
+ const b=e.target.closest('[data-to],[data-home]');
+ if(b){if(b.dataset.home){hist=['start']}else{hist.push(b.dataset.to)}render();return}
+ const li=e.target.closest('.check li');if(li)li.classList.toggle('done');
+});
+bk.addEventListener('click',()=>{if(hist.length>1){hist.pop();render()}});
+document.getElementById('home').addEventListener('click',()=>{hist=['start'];render()});
+render();
+}
+</script>
+</body>
+</html>
